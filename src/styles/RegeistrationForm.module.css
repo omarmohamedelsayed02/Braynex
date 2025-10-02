@@ -1,0 +1,172 @@
+:root{
+  --bg-dark: #071029;
+  --glass: rgba(255,255,255,0.04);
+  --accent: #38bdf8;
+  --accent-2: #00c2b3;
+  --card-shadow: rgba(56,189,248,0.09);
+  --text: #e6f0fb;
+  --muted: #9aa9bd;
+  --danger: #ff6b6b;
+}
+
+/* الحاوية العامة للصفحة (خلفية متناسقة مع الهيدر لكن أخف) */
+.registrationSection {
+  min-height: 70vh;
+  padding: 3rem 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(120deg, var(--bg-dark) 0%, #0b1a2b 40%, #0b1832 60%, var(--bg-mid) 100%);
+}
+
+/* الصندوق الزجاجي للفورم */
+.formContainer {
+  width: 100%;
+  max-width: 720px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border: 1px solid rgba(56,189,248,0.08);
+  box-shadow: 0 10px 40px var(--card-shadow);
+  backdrop-filter: blur(12px) saturate(120%);
+  padding: 2.25rem;
+  border-radius: 16px;
+  color: var(--text);
+  direction: rtl; /* ترتيب اللغة عربي */
+}
+
+/* العنوان */
+.formTitle{
+  font-size: 1.6rem;
+  text-align: right;
+  margin: 0 0 0.25rem 0;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* الوصف الصغير */
+.formSubtitle{
+  font-size: 0.98rem;
+  color: var(--muted);
+  text-align: right;
+  margin-bottom: 1.25rem;
+}
+
+/* grid للمدخلات */
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 720px){
+  .formGrid{ grid-template-columns: 1fr; }
+}
+
+/* مجموعة الحقل */
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  text-align: right;
+}
+
+/* الليبل */
+.formGroup label{
+  font-size: 0.95rem;
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* الحقول */
+.formGroup input,
+.formGroup select,
+.formGroup textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: rgba(0,0,0,0.22);
+  border: 1px solid rgba(255,255,255,0.06);
+  color: var(--text);
+  font-size: 0.98rem;
+  transition: box-shadow .25s ease, border-color .25s ease, transform .18s ease;
+  caret-color: var(--accent);
+  direction: rtl;
+}
+
+/* تركيز الحقول */
+.formGroup input:focus,
+.formGroup select:focus,
+.formGroup textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 6px 26px rgba(56,189,248,0.12);
+  transform: translateY(-2px);
+}
+
+/* النص الطويل */
+.formGroup textarea{
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* زر الإرسال */
+.submitButton {
+  width: 100%;
+  margin-top: 0.6rem;
+  padding: 0.95rem;
+  border-radius: 12px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #071029;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(56,189,248,0.18);
+  transition: transform .18s ease, box-shadow .22s ease;
+}
+
+.submitButton:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 22px 48px rgba(56,189,248,0.26);
+}
+
+.submitButton:disabled{
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+/* رسالة الحالة */
+.message{
+  margin-top: 0.9rem;
+  padding: 0.75rem;
+  border-radius: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.success{
+  background: rgba(34,197,94,0.09);
+  color: #a7f3d0;
+  border: 1px solid rgba(34,197,94,0.18);
+}
+
+.error{
+  background: rgba(239,68,68,0.08);
+  color: #ffd6d6;
+  border: 1px solid rgba(239,68,68,0.18);
+}
+
+/* مسافة بين المجموعات الفردية */
+.formRowFull {
+  grid-column: 1 / -1;
+}
+
+/* تحسينات responsiveness */
+@media (max-width: 520px){
+  .formContainer { padding: 1.25rem; border-radius: 12px; }
+  .formTitle{ font-size: 1.25rem; }
+  .formSubtitle{ font-size: 0.95rem; }
+  .submitButton{ font-size: 1rem; padding: 0.9rem; }
+}
